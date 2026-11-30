@@ -52,7 +52,7 @@ msgstr "Способ оплаты"
 msgid "Discount, %"
 msgstr "Скидка, %"
 
-msgid "no discount"
+msgid "No discount"
 msgstr "нет скидки"
 
 msgid "Save"

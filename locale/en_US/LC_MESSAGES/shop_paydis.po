@@ -52,7 +52,7 @@ msgstr ""
 msgid "Discount, %"
 msgstr ""
 
-msgid "no discount"
+msgid "No discount"
 msgstr ""
 
 msgid "Save"
