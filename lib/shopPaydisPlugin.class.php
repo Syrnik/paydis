@@ -21,7 +21,7 @@ class shopPaydisPlugin extends shopPlugin
     public function handlerBackendSettingsDiscounts(): array
     {
         return [
-            'name' => _wp('По способу оплаты'),
+            'name' => _wp('By payment method'),
             'id' => 'paydis_discount',
             'url' => '?plugin=paydis',
             'status' => shopDiscounts::isEnabled('paydis_discount')
@@ -55,7 +55,7 @@ class shopPaydisPlugin extends shopPlugin
                 if (!is_array($items) || $items === []) {
                     return [];
                 }
-                $message = _wp('Скидка по способу оплаты');
+                $message = _wp('Discount for payment method');
                 $discount = floatval($discount) / 100.0;
                 return [
                     'items' => array_map(function ($item) use ($discount, $message) {
@@ -69,9 +69,9 @@ class shopPaydisPlugin extends shopPlugin
             }
         } catch (waException $exception) {
             try {
-                $message = _wp("Плагин \"Скидка по способу оплаты\". Получено исключение при расчёте скидки: %s");
+                $message = _wp('Payment Method Discount plugin: an exception occurred while calculating the discount: %s');
             } catch (waException $e) {
-                $message = "Плагин \"Скидка по способу оплаты\". Получено исключение при расчёте скидки: %s";
+                $message = 'Payment Method Discount plugin: an exception occurred while calculating the discount: %s';
             }
             waLog::log(sprintf($message, $exception->getMessage()));
         }

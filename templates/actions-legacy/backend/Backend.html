@@ -1,4 +1,4 @@
-<div class="s-page-header"><h1 class="s-title">{_wp('По способу оплаты')|escape}</h1></div>
+<div class="s-page-header"><h1 class="s-title">{_wp('By payment method')|escape}</h1></div>
 
 <form action="" id="s-paydis-plugin-form">
   <div class="fields form">
@@ -9,11 +9,11 @@
         <div class="name">[`Status`]</div>
         <div class="value no-shift s-ibutton-checkbox">
           <ul class="menu-h">
-            <li><span class="gray" id="s-discount-type-disabled-label">{_wp('Выключено')|escape}</span></li>
+            <li><span class="gray" id="s-discount-type-disabled-label">{_wp('Disabled')|escape}</span></li>
             <li>
               <input type="checkbox" id="s-discount-type-status" name="enabled" value="1"{if $enabled} checked{/if}>
             </li>
-            <li><span id="s-discount-type-enabled-label">{_wp('Включено')|escape}</span></li>
+            <li><span id="s-discount-type-enabled-label">{_wp('Enabled')|escape}</span></li>
           </ul>
         </div>
       </div>
@@ -21,24 +21,24 @@
 
     <div class="field-group" style="display: {if $enabled}block{else}none{/if}">
       <div class="field">
-        <div class="name">[`Скидка`]</div>
+        <div class="name">[`Discount`]</div>
         <div class="value">
             {* Уберём это пока, оставим только проценты. Ибо формула требует ещё учёта валюты.
 
               <div class="help-text" style="margin: 0 0 2rem">
-              [`Возможные значения для размера скидки`]
+              [`Possible discount values`]
               <ul>
-                <li>[`100 — просто какое-то число означает фиксированную скидку в валюте магазина`]</li>
-                <li>[`15% — скидка в процентах от стоимости заказа`]</li>
-                <li>[`100+15% — проценты от стоимости заказа и ещё фиксированная сумма в валюте магазина`]</li>
+                <li>[`100 — a plain number means a fixed discount in the store currency`]</li>
+                <li>[`15% — a percentage of the order total`]</li>
+                <li>[`100+15% — a percentage of the order total plus a fixed amount in the store currency`]</li>
               </ul>
-              [`Если итоговое значение скидки получится меньше нуля, то скидки просто не будет. Получить таким хитрым образом наценку не выйдет.`]
+              [`If the resulting discount is less than zero, no discount is applied. This cannot be used to add a markup.`]
             </div>*}
           <table class="zebra">
             <thead>
             <tr>
-              <th colspan="2">{_wp('Способ оплаты')|escape}</th>
-              <th>{_wp('Скидка, %')|escape}</th>
+              <th colspan="2">{_wp('Payment method')|escape}</th>
+              <th>{_wp('Discount, %')|escape}</th>
             </tr>
             </thead>
             <tbody>
@@ -48,7 +48,7 @@
                 <td>{$method.name|escape}</td>
                 <td>
                   <input name="discount[{$row.payment_id}]" type="number" min="0" max="100" step="0.001" class="numerical"
-                         placeholder="{_wp('нет скидки')|escape}" value="{$row.discount|escape}">
+                         placeholder="{_wp('no discount')|escape}" value="{$row.discount|escape}">
                 </td>
               </tr>
             {/foreach}
@@ -61,7 +61,7 @@
     <div class="field-group"{if !$enabled} style="display:none"{/if}>
       <div class="field">
         <div class="value submit">
-          <button type="submit" class="button green js-submit-button">{_wp('Сохранить')|escape}</button>
+          <button type="submit" class="button green js-submit-button">{_wp('Save')|escape}</button>
         </div>
       </div>
     </div>
@@ -70,7 +70,7 @@
 </form>
 <script>
   (function ($) {
-    $.shop.marketing.setTitle({_wp('По способу оплаты')|json_encode:256});
+    $.shop.marketing.setTitle({_wp('By payment method')|json_encode:256});
     let xhr = null, is_locked = false;
     const $iButton = $('#s-discount-type-status').iButton({
       labelOn: "", labelOff: "", className: "mini"

@@ -14,54 +14,55 @@ msgstr ""
 "X-Poedit-Basepath: utf-8\n"
 "X-Poedit-SearchPath-0: .\n"
 "X-Poedit-SearchPath-1: .\n"
+"Language: ru_RU\n"
 
 msgid "Status"
-msgstr ""
+msgstr "Статус"
 
-msgid "Скидка"
-msgstr ""
+msgid "Discount"
+msgstr "Скидка"
 
-msgid "Возможные значения для размера скидки"
-msgstr ""
+msgid "Possible discount values"
+msgstr "Возможные значения для размера скидки"
 
-msgid "100 — просто какое-то число означает фиксированную скидку в валюте магазина"
-msgstr ""
+msgid "100 — a plain number means a fixed discount in the store currency"
+msgstr "100 — просто какое-то число означает фиксированную скидку в валюте магазина"
 
-msgid "15% — скидка в процентах от стоимости заказа"
-msgstr ""
+msgid "15% — a percentage of the order total"
+msgstr "15% — скидка в процентах от стоимости заказа"
 
-msgid "100+15% — проценты от стоимости заказа и ещё фиксированная сумма в валюте магазина"
-msgstr ""
+msgid "100+15% — a percentage of the order total plus a fixed amount in the store currency"
+msgstr "100+15% — проценты от стоимости заказа и ещё фиксированная сумма в валюте магазина"
 
-msgid "Если итоговое значение скидки получится меньше нуля, то скидки просто не будет. Получить таким хитрым образом наценку не выйдет."
-msgstr ""
+msgid "If the resulting discount is less than zero, no discount is applied. This cannot be used to add a markup."
+msgstr "Если итоговое значение скидки получится меньше нуля, то скидки просто не будет. Получить таким хитрым образом наценку не выйдет."
 
-msgid "По способу оплаты"
-msgstr ""
+msgid "By payment method"
+msgstr "По способу оплаты"
 
-msgid "Включено"
-msgstr ""
+msgid "Enabled"
+msgstr "Включено"
 
-msgid "Выключено"
-msgstr ""
+msgid "Disabled"
+msgstr "Выключено"
 
-msgid "Способ оплаты"
-msgstr ""
+msgid "Payment method"
+msgstr "Способ оплаты"
 
-msgid "Скидка, %"
-msgstr ""
+msgid "Discount, %"
+msgstr "Скидка, %"
 
-msgid "нет скидки"
-msgstr ""
+msgid "no discount"
+msgstr "нет скидки"
 
-msgid "Сохранить"
-msgstr ""
+msgid "Save"
+msgstr "Сохранить"
 
-msgid "Скидка на способ оплаты"
-msgstr ""
+msgid "Payment Method Discount"
+msgstr "Скидка на способ оплаты"
 
-msgid "Скидка по способу оплаты"
-msgstr ""
+msgid "Discount for payment method"
+msgstr "Скидка по способу оплаты"
 
-msgid "Плагин \"Скидка по способу оплаты\". Получено исключение при расчёте скидки: %s"
-msgstr ""
+msgid "Payment Method Discount plugin: an exception occurred while calculating the discount: %s"
+msgstr "Плагин «Скидка на способ оплаты»: при расчёте скидки возникло исключение: %s"

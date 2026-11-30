@@ -1,6 +1,6 @@
 <?php
 return [
-    'name'     => /*_wp*/('Скидка на способ оплаты'),
+    'name'     => /*_wp*/('Payment Method Discount'),
     'img'      => 'img/icon16.png',
     'version'  => '2.1.0',
     'vendor'   => '670917',
