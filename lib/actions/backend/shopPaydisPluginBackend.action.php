@@ -28,8 +28,9 @@ class shopPaydisPluginBackendAction extends waViewAction
 
         // Добавим отсутствующие, новые способы оплаты
         foreach ($payment_methods as $method) {
-            if (!isset($discounts[$method['id']]))
+            if (!isset($discounts[$method['id']])) {
                 $discounts[$method['id']] = ['payment_id' => $method['id'], 'discount' => ''];
+            }
         }
 
         // Вычистим удалённые

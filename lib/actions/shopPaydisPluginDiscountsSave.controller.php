@@ -26,6 +26,10 @@ class shopPaydisPluginDiscountsSaveController extends shopMarketingSettingsJsonC
             $discounts[$key] = ['payment_id' => $key, 'discount' => str_replace(',', '.', trim($value)) ?: ''];
         }
 
-        (new waAppSettingsModel)->set('shop.paydis', 'discounts', waUtils::jsonEncode($discounts, JSON_UNESCAPED_UNICODE));
+        (new waAppSettingsModel)->set(
+            'shop.paydis',
+            'discounts',
+            waUtils::jsonEncode($discounts, JSON_UNESCAPED_UNICODE)
+        );
     }
 }

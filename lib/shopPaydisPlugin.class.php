@@ -21,9 +21,9 @@ class shopPaydisPlugin extends shopPlugin
     public function handlerBackendSettingsDiscounts(): array
     {
         return [
-            'name'   => _wp('По способу оплаты'),
-            'id'     => 'paydis_discount',
-            'url'    => '?plugin=paydis',
+            'name' => _wp('По способу оплаты'),
+            'id' => 'paydis_discount',
+            'url' => '?plugin=paydis',
             'status' => shopDiscounts::isEnabled('paydis_discount')
         ];
     }
@@ -37,8 +37,12 @@ class shopPaydisPlugin extends shopPlugin
     public function handlerOrderCalculateDiscount(array $params): array
     {
         try {
-            if (!shopDiscounts::isEnabled('paydis_discount')) return [];
-            if ($payment_id = intval($params['order']['params']['payment_id'] ?? 0) ?: $this->getPaymentIdFromStorage()) {
+            if (!shopDiscounts::isEnabled('paydis_discount')) {
+                return [];
+            }
+            if ($payment_id = intval(
+                $params['order']['params']['payment_id'] ?? 0
+            ) ?: $this->getPaymentIdFromStorage()) {
                 $discounts = array_column((array)$this->getSettings('discounts'), null, 'payment_id');
                 $discount = $discounts[$payment_id] ?? null;
                 if (!is_array($discount) || $discount === []) {
@@ -53,13 +57,15 @@ class shopPaydisPlugin extends shopPlugin
                 }
                 $message = _wp('Скидка по способу оплаты');
                 $discount = floatval($discount) / 100.0;
-                return ['items' => array_map(function ($item) use ($discount, $message) {
-                    $total = $item['price'] * $item['quantity'];
-                    return [
-                        'discount'    => min($total, $total * $discount),
-                        'description' => $message
-                    ];
-                }, $items)];
+                return [
+                    'items' => array_map(function ($item) use ($discount, $message) {
+                        $total = $item['price'] * $item['quantity'];
+                        return [
+                            'discount' => min($total, $total * $discount),
+                            'description' => $message
+                        ];
+                    }, $items)
+                ];
             }
         } catch (waException $exception) {
             try {
