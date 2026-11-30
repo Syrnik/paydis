@@ -12,7 +12,12 @@ declare(strict_types=1);
  */
 class shopPaydisPluginDiscountsSaveController extends shopMarketingSettingsJsonController
 {
-    public function execute()
+    /**
+     * Сохраняет размеры скидок по способам оплаты.
+     *
+     * @return void
+     */
+    public function execute(): void
     {
         $values = (array)waRequest::post('discount', [], waRequest::TYPE_ARRAY_TRIM);
 

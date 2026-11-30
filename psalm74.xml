@@ -7,6 +7,7 @@
     allFunctionsGlobal="true"
     findUnusedCode="false"
     findUnusedBaselineEntry="false"
+    errorBaseline="psalm-baseline.xml"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xmlns="https://getpsalm.org/schema/config"
     autoloader="tests/psalm-init.php"
@@ -15,13 +16,7 @@
         <directory name="lib" />
     </projectFiles>
     <extraFiles>
-        <directory name="../../../../wa-apps" />
+        <directory name="../../../../wa-apps/shop/lib" />
         <directory name="../../../../wa-system" />
-        <directory name="../../../../wa-config" />
-        <directory name="../../../../wa-plugins" />
     </extraFiles>
-    <issueHandlers>
-        <MissingOverrideAttribute errorLevel="suppress" />
-        <ClassMustBeFinal errorLevel="suppress" />
-    </issueHandlers>
 </psalm>

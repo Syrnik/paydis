@@ -40,17 +40,19 @@ class shopPaydisPlugin extends shopPlugin
             if (!shopDiscounts::isEnabled('paydis_discount')) return [];
             if ($payment_id = intval($params['order']['params']['payment_id'] ?? 0) ?: $this->getPaymentIdFromStorage()) {
                 $discounts = array_column((array)$this->getSettings('discounts'), null, 'payment_id');
-                if (!($discount = $discounts[$payment_id] ?? []) || !is_array($discount)) {
+                $discount = $discounts[$payment_id] ?? null;
+                if (!is_array($discount) || $discount === []) {
                     return [];
                 }
                 if (!($discount = trim((string)($discount['discount'] ?? '')))) {
                     return [];
                 }
-                if (!($items = $params['order']['items'] ?? []) || !is_array($items)) {
+                $items = $params['order']['items'] ?? null;
+                if (!is_array($items) || $items === []) {
                     return [];
                 }
                 $message = _wp('Скидка по способу оплаты');
-                $discount = floatval($discount) / 100;
+                $discount = floatval($discount) / 100.0;
                 return ['items' => array_map(function ($item) use ($discount, $message) {
                     $total = $item['price'] * $item['quantity'];
                     return [
@@ -85,9 +87,9 @@ class shopPaydisPlugin extends shopPlugin
             false !== strpos($request_uri, 'buy1step');
         $session = wa()->getStorage()->get('shop/checkout');
 
-        if ($checkout && ($session['payment'] ?? 0)) {
+        if ($checkout && !empty($session['payment'])) {
             $payment_id = intval($session['payment']);
-        } elseif ($session['order']['payment']['id'] ?? 0) {
+        } elseif (!empty($session['order']['payment']['id'])) {
             $payment_id = intval($session['order']['payment']['id']);
         }
 

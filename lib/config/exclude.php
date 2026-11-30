@@ -46,6 +46,7 @@ return [
     '.phpstorm.meta.php',
     '.editorconfig',
     '.github',
+    'psalm-baseline.xml',
     'psalm74.xml',
     'psalm85.xml',
     'compress-app-plugin.php',
