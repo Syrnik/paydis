@@ -1,5 +1,6 @@
 <?php
-return array(
+
+return [
     '*/README.md',
     '*/README.en.md',
     '*/LICENSE.txt',
@@ -43,5 +44,6 @@ return array(
     '.phpstorm.meta.php',
     '.editorconfig',
     '.github',
-    'compress-app-plugin.php'
-);
+    'compress-app-plugin.php',
+    'docs/*',
+];
