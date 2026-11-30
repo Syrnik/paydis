@@ -1,19 +1,108 @@
-<blockquote>
-  Don't like cash-on-delivery orders and want customers to choose online payment?<br/>
-  Want customers to choose card payment more often?<br/>
-  Do you prefer cash payments?<br/>
-  <b>Offer customers a discount on the payment method you prefer!</b>
-</blockquote>
+<div class="srnk">
+    <style>
+        .srnk{--srnk-accent:#7da747;--srnk-accent-strong:#466b25;--srnk-accent-soft:rgba(125,167,71,.10);--srnk-accent-line:rgba(125,167,71,.28);--srnk-on-accent:#1c2b0c}
+        html[data-theme='dark'] .srnk{--srnk-accent:#a8d46e;--srnk-accent-strong:#c5e49c;--srnk-accent-soft:rgba(168,212,110,.10);--srnk-accent-line:rgba(168,212,110,.28);--srnk-on-accent:#1a260d;--srnk-warn:#f0c454;--srnk-warn-soft:rgba(240,196,84,.10);--srnk-warn-line:rgba(240,196,84,.32)}
 
-<p class="wi-intro">
-  The plugin allows you to set a discount on an order depending on the payment method selected by the customer.
-</p>
+        .srnk{--srnk-warn:#9a6a00;--srnk-warn-soft:rgba(214,158,0,.10);--srnk-warn-line:rgba(214,158,0,.35);--srnk-text:var(--text-color,#1f2430);--srnk-hint:var(--text-color-hint,#667085);--srnk-bg:var(--background-color-blank,#fff);--srnk-line:var(--border-color-soft,#e4e7ec);color:var(--srnk-text);line-height:1.6;container-type:inline-size}
+        .srnk *,.srnk *::before,.srnk *::after{box-sizing:border-box}
+        .srnk h3{margin:40px 0 14px;color:var(--srnk-text)}
+        .srnk p{margin:0 0 14px}
 
-<p>The plugin adds another type to the discounts section: "By payment method". In the settings, you can specify which payment methods configured in the store should receive a discount and what is the discount amount as a percentage of the order total.</p>
+        .srnk-hero{background:linear-gradient(160deg,var(--srnk-accent-soft) 0%,transparent 70%),var(--srnk-bg);border:1px solid var(--srnk-accent-line);border-radius:16px;padding:28px;margin-bottom:8px}
+        .srnk-lead{font-size:1.2em;font-weight:600;line-height:1.45;margin:0 0 12px}
+        .srnk-sub{color:var(--srnk-hint);margin:0 0 22px}
+        .srnk-sub b{color:var(--srnk-text)}
 
-<p>The plugin is fully analogous to standard discount types, and all standard discount configuration tools affect its behavior: summing, assignment by products, etc. It is not possible to configure individual plugin behavior, for example, to always offer a discount even if the store is configured to select the maximum discount.</p>
+        .srnk-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+        .srnk-tile{display:flex;gap:12px;align-items:flex-start;background:var(--srnk-bg);border:1px solid var(--srnk-line);border-radius:12px;padding:14px;font-size:.95em;line-height:1.45}
+        .srnk-tile b{color:var(--srnk-accent-strong)}
 
-<p>If you need more complex discount calculation rules or the ability to add markups — we recommend looking at other plugins.</p>
+        .srnk-ico{flex:0 0 36px;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--srnk-accent-soft);color:var(--srnk-accent);font-size:15px}
 
-<p>If you have suggestions or comments on improving the plugin, please don't hesitate to <a
-          href="https://www.syrnik.com/support/" target="_blank">contact us</a>. We read all requests carefully (although we don't always respond quickly) and will try to implement them if possible.</p>
+        .srnk-feature{background:var(--srnk-bg);border:1px solid var(--srnk-line);border-radius:14px;padding:22px;margin-top:16px}
+        .srnk-feature h3{display:flex;align-items:center;gap:12px;margin:0 0 14px;font-size:1.15em}
+        .srnk-feature p:last-child,.srnk-feature .srnk-note:last-child{margin-bottom:0}
+
+        .srnk .srnk-shot{display:block;margin:18px 0 26px}
+        .srnk-shot img{display:block;width:100%;height:auto;border:1px solid var(--srnk-line);border-radius:12px}
+        .srnk-shot .wi-caption{margin:8px 0 0;font-size:.9em;color:var(--srnk-hint);text-align:center}
+        .srnk .srnk-shot.srnk-shot-narrow img{max-width:360px;margin:0 auto}
+
+        .srnk-note{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--srnk-warn-line);background:var(--srnk-warn-soft);border-radius:12px;padding:14px 16px;margin:16px 0;font-size:.95em}
+        .srnk-note i{color:var(--srnk-warn);margin-top:4px}
+        .srnk-note p{margin:0}
+        .srnk-tip{border-color:var(--srnk-accent-line);background:var(--srnk-accent-soft)}
+        .srnk-tip i{color:var(--srnk-accent)}
+
+        @container (max-width:520px){.srnk-hero,.srnk-feature{padding:18px}.srnk-lead{font-size:1.1em}}
+    </style>
+
+    <div class="srnk-hero">
+        <p class="srnk-lead">A discount for the payment method that works best for your store.</p>
+        <p class="srnk-sub">Want more customers to pay by card online instead of cash on delivery? Or the other way around?
+            Set a discount for the payment method you prefer — <b>customers see it right away</b> when they choose how to
+            pay.</p>
+        <div class="srnk-tiles">
+            <div class="srnk-tile">
+                <span class="srnk-ico"><i class="fas fa-percent"></i></span>
+                <div><b>A separate percentage</b> for each payment method set up in your store</div>
+            </div>
+            <div class="srnk-tile">
+                <span class="srnk-ico"><i class="fas fa-shopping-cart"></i></span>
+                <div><b>Shown at checkout</b> — the total is recalculated when a payment method is selected</div>
+            </div>
+            <div class="srnk-tile">
+                <span class="srnk-ico"><i class="fas fa-layer-group"></i></span>
+                <div><b>Works like built-in discounts</b> and follows Shop-Script's rules for combining them</div>
+            </div>
+            <div class="srnk-tile">
+                <span class="srnk-ico"><i class="fas fa-receipt"></i></span>
+                <div><b>Itemized in the order</b> — each product shows a "Discount for payment method" line</div>
+            </div>
+        </div>
+    </div>
+
+    <h3>Setup</h3>
+    <p>The plugin adds a new discount type, "By payment method", to Marketing → Discounts. You turn it on and off there,
+        just like the built-in discount types. The settings list all payment methods in your store: enter a discount
+        percentage for each, or leave the field empty if no discount is needed. New payment methods appear in the list
+        automatically.</p>
+    <div class="wi-image-section srnk-shot">
+        <img class="wi-image" src="https://www.webasyst.com/wa-data/public/baza/products/img/77/6777/32407.970.png?1796076197" width="" height="" alt="Payment method discount settings">
+        <p class="wi-caption">Marketing → Discounts → By payment method: 5% off for bank card payments</p>
+    </div>
+
+    <h3>At checkout</h3>
+    <p>The discount applies to the cost of the products; shipping is not discounted. When a customer selects a payment
+        method, the discount and the order total are recalculated.</p>
+    <div class="wi-image-section srnk-shot srnk-shot-narrow">
+        <img class="wi-image" src="https://www.webasyst.com/wa-data/public/baza/products/img/77/6777/32405.970.png?1796076197" width="" height="" alt="Discount at checkout">
+        <p class="wi-caption">The customer chose to pay by card — a 5% discount appears in the total</p>
+    </div>
+
+    <h3>In the order</h3>
+    <p>The discount is split across the products in the order, and the breakdown shows how much each product received and
+        why. When you edit an order in the backend, the discount is recalculated like any other store discount.</p>
+    <div class="wi-image-section srnk-shot">
+        <img class="wi-image" src="https://www.webasyst.com/wa-data/public/baza/products/img/77/6777/32406.970.png?1796076197" width="" height="" alt="Discount breakdown in the order">
+        <p class="wi-caption">Order editing: the card payment discount for each product</p>
+    </div>
+
+    <div class="srnk-feature">
+        <h3><span class="srnk-ico"><i class="fas fa-layer-group"></i></span>How it combines with other discounts</h3>
+        <p>The plugin follows Shop-Script's general discount settings. If your store adds up all discounts, the payment method
+            discount is added to the others. If your store applies only the maximum discount, it competes with the others on
+            equal terms.</p>
+        <div class="srnk-note">
+            <i class="fas fa-exclamation-triangle"></i>
+            <p>This discount type has no rules of its own: for example, you cannot always apply it when your store uses the
+                maximum discount. The plugin does not add surcharges for payment methods.</p>
+        </div>
+    </div>
+
+    <div class="srnk-note srnk-tip">
+        <i class="fas fa-lightbulb"></i>
+        <p>Have an idea for improving the plugin? <a href="https://www.syrnik.com/support/" target="_blank">Contact our
+            support</a> — we read every request.</p>
+    </div>
+</div>
