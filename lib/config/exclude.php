@@ -9,6 +9,7 @@ return [
     '*/contributors.txt',
     'README.md',
     'README.en.md',
+    'AGENTS.md',
     'LICENSE.txt',
     'LICENSE',
     '*/LICENSE',
@@ -44,6 +45,8 @@ return [
     '.phpstorm.meta.php',
     '.editorconfig',
     '.github',
+    'psalm74.xml',
+    'psalm85.xml',
     'compress-app-plugin.php',
     'docs/*',
 ];
