@@ -12,6 +12,7 @@ return [
     'AGENTS.md',
     'LICENSE.txt',
     'LICENSE',
+    'LICENSE_ru',
     '*/LICENSE',
     'CHANGELOG.md',
     'CONTRIBUTING.md',
