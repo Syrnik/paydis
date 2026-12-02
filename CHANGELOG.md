@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [2.1.1] - 2026-12-02
 
 ### Changed
 - Source interface strings are now in English; the Russian interface comes from the ru_RU translation catalog
@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - The "Status" label on the settings page is now translated into Russian
 - Large payment method logos on the settings page are scaled down and no longer break the table layout
+- The "No discount" placeholder in the discount field now starts with a capital letter
 
 ## [2.1.0] - 2026-05-17
 
