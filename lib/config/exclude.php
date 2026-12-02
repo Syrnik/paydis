@@ -1,5 +1,6 @@
 <?php
-return array(
+
+return [
     '*/README.md',
     '*/README.en.md',
     '*/LICENSE.txt',
@@ -8,8 +9,10 @@ return array(
     '*/contributors.txt',
     'README.md',
     'README.en.md',
+    'AGENTS.md',
     'LICENSE.txt',
     'LICENSE',
+    'LICENSE_ru',
     '*/LICENSE',
     'CHANGELOG.md',
     'CONTRIBUTING.md',
@@ -43,5 +46,9 @@ return array(
     '.phpstorm.meta.php',
     '.editorconfig',
     '.github',
-    'compress-app-plugin.php'
-);
+    'psalm-baseline.xml',
+    'psalm74.xml',
+    'psalm85.xml',
+    'compress-app-plugin.php',
+    'docs/*',
+];

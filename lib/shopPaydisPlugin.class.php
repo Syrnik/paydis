@@ -21,9 +21,9 @@ class shopPaydisPlugin extends shopPlugin
     public function handlerBackendSettingsDiscounts(): array
     {
         return [
-            'name'   => _wp('По способу оплаты'),
-            'id'     => 'paydis_discount',
-            'url'    => '?plugin=paydis',
+            'name' => _wp('By payment method'),
+            'id' => 'paydis_discount',
+            'url' => '?plugin=paydis',
             'status' => shopDiscounts::isEnabled('paydis_discount')
         ];
     }
@@ -37,33 +37,41 @@ class shopPaydisPlugin extends shopPlugin
     public function handlerOrderCalculateDiscount(array $params): array
     {
         try {
-            if (!shopDiscounts::isEnabled('paydis_discount')) return [];
-            if ($payment_id = intval($params['order']['params']['payment_id'] ?? 0) ?: $this->getPaymentIdFromStorage()) {
+            if (!shopDiscounts::isEnabled('paydis_discount')) {
+                return [];
+            }
+            if ($payment_id = intval(
+                $params['order']['params']['payment_id'] ?? 0
+            ) ?: $this->getPaymentIdFromStorage()) {
                 $discounts = array_column((array)$this->getSettings('discounts'), null, 'payment_id');
-                if (!($discount = $discounts[$payment_id] ?? []) || !is_array($discount)) {
+                $discount = $discounts[$payment_id] ?? null;
+                if (!is_array($discount) || $discount === []) {
                     return [];
                 }
                 if (!($discount = trim((string)($discount['discount'] ?? '')))) {
                     return [];
                 }
-                if (!($items = $params['order']['items'] ?? []) || !is_array($items)) {
+                $items = $params['order']['items'] ?? null;
+                if (!is_array($items) || $items === []) {
                     return [];
                 }
-                $message = _wp('Скидка по способу оплаты');
-                $discount = floatval($discount) / 100;
-                return ['items' => array_map(function ($item) use ($discount, $message) {
-                    $total = $item['price'] * $item['quantity'];
-                    return [
-                        'discount'    => min($total, $total * $discount),
-                        'description' => $message
-                    ];
-                }, $items)];
+                $message = _wp('Discount for payment method');
+                $discount = floatval($discount) / 100.0;
+                return [
+                    'items' => array_map(function ($item) use ($discount, $message) {
+                        $total = $item['price'] * $item['quantity'];
+                        return [
+                            'discount' => min($total, $total * $discount),
+                            'description' => $message
+                        ];
+                    }, $items)
+                ];
             }
         } catch (waException $exception) {
             try {
-                $message = _wp("Плагин \"Скидка по способу оплаты\". Получено исключение при расчёте скидки: %s");
+                $message = _wp('Payment Method Discount plugin: an exception occurred while calculating the discount: %s');
             } catch (waException $e) {
-                $message = "Плагин \"Скидка по способу оплаты\". Получено исключение при расчёте скидки: %s";
+                $message = 'Payment Method Discount plugin: an exception occurred while calculating the discount: %s';
             }
             waLog::log(sprintf($message, $exception->getMessage()));
         }
@@ -85,9 +93,9 @@ class shopPaydisPlugin extends shopPlugin
             false !== strpos($request_uri, 'buy1step');
         $session = wa()->getStorage()->get('shop/checkout');
 
-        if ($checkout && ($session['payment'] ?? 0)) {
+        if ($checkout && !empty($session['payment'])) {
             $payment_id = intval($session['payment']);
-        } elseif ($session['order']['payment']['id'] ?? 0) {
+        } elseif (!empty($session['order']['payment']['id'])) {
             $payment_id = intval($session['order']['payment']['id']);
         }
 

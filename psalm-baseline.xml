@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<files psalm-version="6.16.1@f1f5de594dc76faf8784e02d3dc4716c91c6f6ac">
+  <file src="../../../../wa-system/controller/waViewAction.class.php">
+    <MissingParamType>
+      <code><![CDATA[$params]]></code>
+    </MissingParamType>
+  </file>
+  <file src="lib/actions/backend/shopPaydisPluginBackend.action.php">
+    <ClassMustBeFinal>
+      <code><![CDATA[shopPaydisPluginBackendAction]]></code>
+    </ClassMustBeFinal>
+    <MissingOverrideAttribute>
+      <code><![CDATA[public function execute(): void]]></code>
+    </MissingOverrideAttribute>
+    <PropertyNotSetInConstructor>
+      <code><![CDATA[shopPaydisPluginBackendAction]]></code>
+    </PropertyNotSetInConstructor>
+  </file>
+  <file src="lib/actions/shopPaydisPluginDiscountsSave.controller.php">
+    <ClassMustBeFinal>
+      <code><![CDATA[shopPaydisPluginDiscountsSaveController]]></code>
+    </ClassMustBeFinal>
+    <MissingOverrideAttribute>
+      <code><![CDATA[public function execute(): void]]></code>
+    </MissingOverrideAttribute>
+  </file>
+  <file src="lib/shopPaydisPlugin.class.php">
+    <ClassMustBeFinal>
+      <code><![CDATA[shopPaydisPlugin]]></code>
+    </ClassMustBeFinal>
+  </file>
+</files>

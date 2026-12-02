@@ -1,8 +1,8 @@
 <?php
 return [
-    'name'     => /*_wp*/('Скидка на способ оплаты'),
+    'name'     => /*_wp*/('Payment Method Discount'),
     'img'      => 'img/icon16.png',
-    'version'  => '2.1.0',
+    'version'  => '2.1.1',
     'vendor'   => '670917',
     'handlers' => [
         'backend_settings_discounts' => 'handlerBackendSettingsDiscounts',

@@ -12,7 +12,12 @@ declare(strict_types=1);
  */
 class shopPaydisPluginBackendAction extends waViewAction
 {
-    public function execute()
+    /**
+     * Подготавливает способы оплаты и их скидки для страницы настроек.
+     *
+     * @return void
+     */
+    public function execute(): void
     {
         $payment_methods = (new shopPluginModel)->listPlugins(shopPluginModel::TYPE_PAYMENT);
         $payment_methods = array_column($payment_methods, null, 'id');
@@ -23,8 +28,9 @@ class shopPaydisPluginBackendAction extends waViewAction
 
         // Добавим отсутствующие, новые способы оплаты
         foreach ($payment_methods as $method) {
-            if (!isset($discounts[$method['id']]))
+            if (!isset($discounts[$method['id']])) {
                 $discounts[$method['id']] = ['payment_id' => $method['id'], 'discount' => ''];
+            }
         }
 
         // Вычистим удалённые

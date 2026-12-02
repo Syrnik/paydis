@@ -1,0 +1,107 @@
+<div class="srnk">
+    <style>
+        .srnk{--srnk-accent:#7da747;--srnk-accent-strong:#466b25;--srnk-accent-soft:rgba(125,167,71,.10);--srnk-accent-line:rgba(125,167,71,.28);--srnk-on-accent:#1c2b0c}
+        html[data-theme='dark'] .srnk{--srnk-accent:#a8d46e;--srnk-accent-strong:#c5e49c;--srnk-accent-soft:rgba(168,212,110,.10);--srnk-accent-line:rgba(168,212,110,.28);--srnk-on-accent:#1a260d;--srnk-warn:#f0c454;--srnk-warn-soft:rgba(240,196,84,.10);--srnk-warn-line:rgba(240,196,84,.32)}
+
+        .srnk{--srnk-warn:#9a6a00;--srnk-warn-soft:rgba(214,158,0,.10);--srnk-warn-line:rgba(214,158,0,.35);--srnk-text:var(--text-color,#1f2430);--srnk-hint:var(--text-color-hint,#667085);--srnk-bg:var(--background-color-blank,#fff);--srnk-line:var(--border-color-soft,#e4e7ec);color:var(--srnk-text);line-height:1.6;container-type:inline-size}
+        .srnk *,.srnk *::before,.srnk *::after{box-sizing:border-box}
+        .srnk h3{margin:40px 0 14px;color:var(--srnk-text)}
+        .srnk p{margin:0 0 14px}
+
+        .srnk-hero{background:linear-gradient(160deg,var(--srnk-accent-soft) 0%,transparent 70%),var(--srnk-bg);border:1px solid var(--srnk-accent-line);border-radius:16px;padding:28px;margin-bottom:8px}
+        .srnk-lead{font-size:1.2em;font-weight:600;line-height:1.45;margin:0 0 12px}
+        .srnk-sub{color:var(--srnk-hint);margin:0 0 22px}
+        .srnk-sub b{color:var(--srnk-text)}
+
+        .srnk-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+        .srnk-tile{display:flex;gap:12px;align-items:flex-start;background:var(--srnk-bg);border:1px solid var(--srnk-line);border-radius:12px;padding:14px;font-size:.95em;line-height:1.45}
+        .srnk-tile b{color:var(--srnk-accent-strong)}
+
+        .srnk-ico{flex:0 0 36px;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--srnk-accent-soft);color:var(--srnk-accent);font-size:15px}
+
+        .srnk-feature{background:var(--srnk-bg);border:1px solid var(--srnk-line);border-radius:14px;padding:22px;margin-top:16px}
+        .srnk-feature h3{display:flex;align-items:center;gap:12px;margin:0 0 14px;font-size:1.15em}
+        .srnk-feature p:last-child,.srnk-feature .srnk-note:last-child{margin-bottom:0}
+
+        .srnk .srnk-shot{display:block;margin:18px 0 26px}
+        .srnk-shot img{display:block;width:100%;height:auto;border:1px solid var(--srnk-line);border-radius:12px}
+        .srnk-shot .wi-caption{margin:8px 0 0;font-size:.9em;color:var(--srnk-hint);text-align:center}
+        .srnk .srnk-shot.srnk-shot-narrow img{max-width:360px;margin:0 auto}
+
+        .srnk-note{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--srnk-warn-line);background:var(--srnk-warn-soft);border-radius:12px;padding:14px 16px;margin:16px 0;font-size:.95em}
+        .srnk-note i{color:var(--srnk-warn);margin-top:4px}
+        .srnk-note p{margin:0}
+        .srnk-tip{border-color:var(--srnk-accent-line);background:var(--srnk-accent-soft)}
+        .srnk-tip i{color:var(--srnk-accent)}
+
+        @container (max-width:520px){.srnk-hero,.srnk-feature{padding:18px}.srnk-lead{font-size:1.1em}}
+    </style>
+
+    <div class="srnk-hero">
+        <p class="srnk-lead">Скидка за способ оплаты, который выгоден магазину.</p>
+        <p class="srnk-sub">Хотите, чтобы покупатели чаще платили картой онлайн, а не наличными курьеру? Или, наоборот, выбирали
+            оплату при получении? Назначьте скидку на нужный способ оплаты — <b>покупатель увидит её сразу</b>, как
+            только выберет оплату.</p>
+        <div class="srnk-tiles">
+            <div class="srnk-tile">
+                <span class="srnk-ico"><i class="fas fa-percent"></i></span>
+                <div><b>Свой процент</b> для каждого способа оплаты, настроенного в магазине</div>
+            </div>
+            <div class="srnk-tile">
+                <span class="srnk-ico"><i class="fas fa-shopping-cart"></i></span>
+                <div><b>Видна при оформлении</b> — сумма к оплате пересчитывается при выборе способа оплаты</div>
+            </div>
+            <div class="srnk-tile">
+                <span class="srnk-ico"><i class="fas fa-layer-group"></i></span>
+                <div><b>Работает как штатные скидки</b> Shop-Script и подчиняется общим правилам их сочетания</div>
+            </div>
+            <div class="srnk-tile">
+                <span class="srnk-ico"><i class="fas fa-receipt"></i></span>
+                <div><b>Расшифровка в заказе</b> — скидка по каждому товару с подписью «Скидка по способу оплаты»</div>
+            </div>
+        </div>
+    </div>
+
+    <h3>Настройка</h3>
+    <p>Плагин добавляет в раздел «Маркетинг → Скидки» новый тип — «По способу оплаты». Он включается и выключается там же,
+        где штатные типы скидок. В настройках перечислены все способы оплаты магазина: для каждого укажите скидку в
+        процентах или оставьте поле пустым, если скидка не нужна. Новые способы оплаты появляются в списке сами.</p>
+    <div class="wi-image-section srnk-shot">
+        <img class="wi-image" src="https://www.webasyst.ru/wa-data/public/baza/products/img/77/6777/32410.970.png?1796076346" width="" height="" alt="Настройки скидки по способу оплаты">
+        <p class="wi-caption">Маркетинг → Скидки → По способу оплаты: скидка 5% при оплате банковской картой онлайн</p>
+    </div>
+
+    <h3>При оформлении заказа</h3>
+    <p>Скидка считается от стоимости товаров, доставка в расчёт не входит. Когда покупатель выбирает способ оплаты, сумма
+        скидки и итог заказа пересчитываются.</p>
+    <div class="wi-image-section srnk-shot srnk-shot-narrow">
+        <img class="wi-image" src="https://www.webasyst.ru/wa-data/public/baza/products/img/77/6777/32408.970.png?1796076346" width="" height="" alt="Скидка в оформлении заказа">
+        <p class="wi-caption">Покупатель выбрал оплату картой онлайн — в итоге появилась скидка 5%</p>
+    </div>
+
+    <h3>В заказе</h3>
+    <p>Скидка распределяется по товарам заказа, и в расшифровке видно, сколько и за что получил каждый товар. При
+        редактировании заказа в бэкенде скидка пересчитывается так же, как остальные скидки магазина.</p>
+    <div class="wi-image-section srnk-shot">
+        <img class="wi-image" src="https://www.webasyst.ru/wa-data/public/baza/products/img/77/6777/32409.970.png?1796076346" width="" height="" alt="Расшифровка скидки в заказе">
+        <p class="wi-caption">Редактирование заказа: скидка за оплату картой по каждому товару</p>
+    </div>
+
+    <div class="srnk-feature">
+        <h3><span class="srnk-ico"><i class="fas fa-layer-group"></i></span>Как сочетается с другими скидками</h3>
+        <p>Плагин подчиняется общим настройкам скидок Shop-Script. Если в магазине выбрано суммирование всех скидок, скидка
+            за способ оплаты добавляется к остальным. Если выбрана максимальная скидка, она участвует в сравнении наравне с
+            другими.</p>
+        <div class="srnk-note">
+            <i class="fas fa-exclamation-triangle"></i>
+            <p>Отдельных правил для этого типа скидки нет: например, нельзя давать её всегда, когда в магазине выбрана
+                максимальная скидка. Наценку за способ оплаты плагин не добавляет.</p>
+        </div>
+    </div>
+
+    <div class="srnk-note srnk-tip">
+        <i class="fas fa-lightbulb"></i>
+        <p>Есть идея, как сделать плагин удобнее? <a href="https://www.syrnik.com/support/" target="_blank">Напишите нам в
+            поддержку</a> — мы читаем все обращения.</p>
+    </div>
+</div>
