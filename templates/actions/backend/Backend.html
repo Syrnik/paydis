@@ -46,7 +46,7 @@
                             <tbody>
                             {foreach $settings.discounts as $row}{$method = $payment_methods[$row.payment_id]}
                                 <tr>
-                                    <td>{if $method.logo}<img src="{$method.logo}" alt="{$method.name|escape}">{/if}
+                                    <td>{if $method.logo}<img src="{$method.logo|escape}" class="s-payment-shipping-logo s-paydis-logo" alt="{$method.name|escape}">{/if}
                                     </td>
                                     <td>{$method.name|escape}</td>
                                     <td>
@@ -76,6 +76,9 @@
         </form>
     </div>
 </div>
+<style>
+    #s-paydis-plugin-form .s-paydis-logo { display: block; width: auto; height: auto; max-width: 60px; max-height: 32px; }
+</style>
 <script>
     (function ($) {
         $.shop.marketing.setTitle({_wp('By payment method')|json_encode:256});

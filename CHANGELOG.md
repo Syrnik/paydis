@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - The "Status" label on the settings page is now translated into Russian
+- Large payment method logos on the settings page are scaled down and no longer break the table layout
 
 ## [2.1.0] - 2026-05-17
 
